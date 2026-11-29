@@ -3,6 +3,9 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
+import { ProductsModule } from './modules/products/products.module';
+import { WarehousesModule } from './modules/warehouses/warehouses.module';
+
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -14,21 +17,23 @@ import { AppService } from './app.service';
 
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
-
       inject: [ConfigService],
 
       useFactory: (configService: ConfigService) => ({
-  type: 'postgres',
-  host: configService.getOrThrow<string>('DB_HOST'),
-  port: Number(configService.getOrThrow<string>('DB_PORT')),
-  username: configService.getOrThrow<string>('DB_USERNAME'),
-  password: configService.getOrThrow<string>('DB_PASSWORD'),
-  database: configService.getOrThrow<string>('DB_DATABASE'),
+        type: 'postgres',
+        host: configService.getOrThrow<string>('DB_HOST'),
+        port: Number(configService.getOrThrow<string>('DB_PORT')),
+        username: configService.getOrThrow<string>('DB_USERNAME'),
+        password: configService.getOrThrow<string>('DB_PASSWORD'),
+        database: configService.getOrThrow<string>('DB_DATABASE'),
 
-  autoLoadEntities: true,
-  synchronize: false,
-}),
+        autoLoadEntities: true,
+        synchronize: false,
+      }),
     }),
+
+    ProductsModule,
+    WarehousesModule,
   ],
 
   controllers: [AppController],
